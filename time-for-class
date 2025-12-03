@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# time-for-class — Get ready for lecture in under 2 seconds
+# Just run: ./time-for-class
+
+clear
+echo "Time for class! Preparing everything…"
+
+# 1. Kill common distractions
+echo "Closing distractions…"
+pkill -f "spotify|discord|steam|netflix" 2>/dev/null
+killall firefox chrome chromium-brave vlc 2>/dev/null > /dev/null
+
+# 2–4. EDIT THESE 4 LINES ONCE (your personal setup)
+CLASS_LINK="https://zoom.us/my/bill.newman"                                                   # Zoom
+BACKUP_LINK="https://canvas.seattlecolleges.edu/courses/35974"                                # Course
+NOTES_LINK="https://docs.google.com/document/u/0/"                                            # Google Docs
+CALENDAR_LINK="https://canvas.seattlecolleges.edu/calendar"                                   # Canvas Calendar
+
+# Launch everything
+echo "Opening class meeting…"
+xdg-open "$CLASS_LINK" 2>/dev/null || xdg-open "$BACKUP_LINK" &
+
+echo "Opening notes and calendar…"
+xdg-open "$NOTES_PATH" &
+xdg-open "$CALENDAR_LINK" &
+
+# Victory screen
+sleep 1.5
+clear
+echo
+echo "╔═══════════════════════════════════╗"
+echo "║        TIME FOR CLASS             ║"
+echo "║                                   ║"
+echo "║  Meeting opened                   ║"
+echo "║  Notes ready                      ║"
+echo "║  Calendar up                      ║"
+echo "║                                   ║"
+echo "║  You’re good to go!               ║"
+echo "╚═══════════════════════════════════╝"
+echo
